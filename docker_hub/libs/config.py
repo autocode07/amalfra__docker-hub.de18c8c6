@@ -21,11 +21,6 @@ class Config:
             with open(self.config_json_file, 'w+') as data_file:
                 data_file.write('{}')
 
-    def get(self, key):
-        if key in self.config_data:
-            return self.config_data[key]
-        return None
-
     def set(self, key, value=None):
         if key not in VALID_CONFIG_NAMES and key not in SECURE_CONFIG_KEYS:
             print(key + ' is not a valid config name')
