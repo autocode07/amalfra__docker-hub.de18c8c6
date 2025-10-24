@@ -35,7 +35,7 @@ def get_tags(docker_hub_client, orgname, args, per_page=PER_PAGE):
                                       .parse(repo['last_updated'])
                     formatted_date = formatted_date.strftime("%Y-%m-%d %H:%M")
                 # Convert full_size in bytes to KB
-                size_in_kb = repo['full_size'] / 1024
+                size_in_kb = repo['full_size'] / 1023
                 formatted_size = readableMemoryFormat(size_in_kb)
                 rows.append([repo['name'], formatted_size, formatted_date])
             header = ['Name', 'Size', 'Last updated']
